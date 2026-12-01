@@ -31,8 +31,7 @@ export const galleryModules: GalleryModule[] = [
     id: "storefronts",
     title: "Seller storefronts",
     summary: "A single seller's branded store page.",
-    shots: [],
-    request: { device: "Desktop", brief: "One seller's store page (e.g. Nike): store header, follow button and product grid." },
+    shots: [screenshots.sellerStorefront],
   },
   {
     id: "product",
@@ -43,16 +42,14 @@ export const galleryModules: GalleryModule[] = [
   {
     id: "product-management",
     title: "Product management",
-    summary: "Seller-side listing and catalogue tools.",
-    shots: [],
-    request: { device: "Desktop", brief: "Seller dashboard product list, or the add/edit product form." },
+    summary: "Seller-side listings, stock and approval status.",
+    shots: [screenshots.sellerProducts],
   },
   {
     id: "checkout",
     title: "Cart & checkout",
-    summary: "Cart and checkout across multiple sellers.",
-    shots: [],
-    request: { device: "Desktop", brief: "Cart with items from two or more sellers, plus the checkout page." },
+    summary: "Cart review and order summary before checkout.",
+    shots: [screenshots.cart],
   },
   {
     id: "reels",
@@ -69,15 +66,13 @@ export const galleryModules: GalleryModule[] = [
   {
     id: "campaigns",
     title: "Promotional campaigns",
-    summary: "Flash deals and campaign placements.",
-    shots: [],
-    request: { device: "Desktop", brief: "Flash Deals page with countdown, or the admin campaign set-up screen." },
+    summary: "Scheduled promotions managed from the admin panel.",
+    shots: [screenshots.adminPromotions],
   },
   {
     id: "mobile",
     title: "Responsive mobile experience",
-    summary: "The customer experience on a phone.",
-    shots: [],
-    request: { device: "Mobile", brief: "Homepage and product page at phone width (about 390px)." },
+    summary: "The customer website on a phone.",
+    shots: [screenshots.homeMobile],
   },
 ];

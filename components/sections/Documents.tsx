@@ -7,7 +7,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 
 import { SectionHeader } from "@/components/ui/primitives";
 import { useDialog } from "@/components/ui/useDialog";
-import { docCategories, type DocCategoryId, type ProjectDocument } from "@/content/documents";
+import { docCategories, formatLabel, type DocCategoryId, type ProjectDocument } from "@/content/documents";
 import { cn } from "@/lib/cn";
 
 export function Documents({ docs, index }: { docs: ProjectDocument[]; index: string }) {
@@ -171,11 +171,14 @@ function DocCard({ doc, onPreview }: { doc: ProjectDocument; onPreview: () => vo
             </div>
           </div>
         )}
-        <span className="label-mono absolute left-3 top-3 rounded-md bg-ink px-1.5 py-0.5 text-paper">{doc.format}</span>
+        <span className="label-mono absolute left-3 top-3 rounded-md bg-ink px-1.5 py-0.5 text-paper">{formatLabel(doc.format)}</span>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <p className="label-mono text-faint">{category?.title}</p>
+        <p className="label-mono text-faint">
+          {category?.title}
+          {doc.source ? ` · ${doc.source}` : null}
+        </p>
         <h3 className="mt-2 font-semibold leading-snug tracking-[-0.01em]">{doc.title}</h3>
         <p className="mt-1 text-sm leading-relaxed text-muted">{doc.description}</p>
         <div className="mt-4">
@@ -206,7 +209,7 @@ function DocCard({ doc, onPreview }: { doc: ProjectDocument; onPreview: () => vo
               Download
             </span>
           )}
-          {doc.pageCount ? (
+          {doc.pageCount && doc.format !== "IMAGE" ? (
             <span className="ml-auto font-mono text-[11px] text-faint">
               {doc.pageCount} {doc.format === "PPTX" ? "slides" : "pp"}
             </span>
@@ -248,7 +251,9 @@ function DocViewer({ doc, onClose }: { doc: ProjectDocument; onClose: () => void
         <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3 sm:px-6">
           <div className="min-w-0">
             <p className="label-mono text-faint">
-              {doc.format} · {doc.provenance === "original" ? "Original · Redacted" : "Sample · Illustrative"}
+              {formatLabel(doc.format)}
+              {doc.source ? ` · ${doc.source}` : null} ·{" "}
+              {doc.provenance === "original" ? "Original · Redacted" : "Sample · Illustrative"}
             </p>
             <h3 id="doc-viewer-title" className="truncate text-[0.9375rem] font-semibold">
               {doc.title}
@@ -262,7 +267,7 @@ function DocViewer({ doc, onClose }: { doc: ProjectDocument; onClose: () => void
                 className="inline-flex h-9 items-center gap-1.5 rounded-full bg-ink px-3.5 text-[0.8125rem] font-medium text-paper hover:bg-ink-soft"
               >
                 <Download className="size-3.5" aria-hidden />
-                <span className="hidden sm:inline">Download {doc.format}</span>
+                <span className="hidden sm:inline">Download {formatLabel(doc.format)}</span>
               </a>
             ) : null}
             <button

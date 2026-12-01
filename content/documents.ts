@@ -22,7 +22,12 @@ export const docCategories: { id: DocCategoryId; title: string; description: str
   { id: "communication", title: "Stakeholder communication", description: "Presentations and progress updates." },
 ];
 
-export type DocFormat = "PDF" | "PPTX" | "XLSX" | "DOCX";
+/** "IMAGE" = a screenshot of a work-management tool (e.g. a user story or bug report). */
+export type DocFormat = "PDF" | "PPTX" | "XLSX" | "DOCX" | "IMAGE";
+
+export function formatLabel(format: DocFormat) {
+  return format === "IMAGE" ? "Screenshot" : format;
+}
 
 export type DocPage = { src: string; width: number; height: number };
 
@@ -32,6 +37,8 @@ export type ProjectDocument = {
   category: DocCategoryId;
   description: string;
   format: DocFormat;
+  /** Tool the artefact comes from, shown on the card (e.g. "Teamwork", "Excel"). */
+  source?: string;
   provenance: "original" | "sample";
   /** Original file for download, in /public/documents. */
   file?: string;

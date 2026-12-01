@@ -100,7 +100,7 @@ Screenshots live in `public/screenshots/<module>/`.
 ## 4. Add documents
 
 1. **Redact first.** Remove company and client names, people's names, financial figures, internal URLs and credentials. Once deployed, anyone can download these files.
-2. Copy the file into `public/documents/files/` (PDF, PPTX, DOCX or XLSX). Use a simple file name such as `business-requirements.pdf`.
+2. Copy the file into `public/documents/files/` (PDF, PPTX, DOCX, XLSX, or a PNG/JPG/WebP screenshot such as a Teamwork user story or bug report). Use a simple file name such as `business-requirements.pdf`.
 3. Add an entry to `content/documents.ts`:
 
    ```ts
@@ -114,6 +114,8 @@ Screenshots live in `public/screenshots/<module>/`.
      file: "/documents/files/business-requirements.pdf",
    },
    ```
+
+   For a screenshot of a tool, use `format: "IMAGE"` and name the tool with `source`, e.g. `source: "Teamwork"`. The card then reads "Screenshot · Teamwork".
 
    Remove the matching `placeholder: true` entry if there is one.
 4. Generate the preview pages:
@@ -158,6 +160,25 @@ Every later change committed to GitHub redeploys automatically.
 The site's canonical URL, sitemap and social-share image already use `https://rana-sarmad-portfolio.com` (set in `content/site.ts`).
 
 ---
+
+### D. Update the live site later (same repository, no new project)
+
+You never need a new repository or a new Vercel project. **Every commit to the repository redeploys the site automatically** in about a minute.
+
+**With an update zip (GitHub website, no tools):**
+
+1. Unzip the update. It contains only the new and changed files, in the same folders as the project.
+2. Open the repository on GitHub and click **Add file → Upload files**.
+3. Open the unzipped folder, select **everything inside it** (the folders such as `app`, `components`, `content`, `public`), and drag it onto the page.
+   Drag the *contents*, not the folder itself, or GitHub creates an extra top-level folder.
+4. Files with the same path are replaced and new files are added. Click **Commit changes**.
+5. Watch the deployment under the project's **Deployments** tab in Vercel. When it says *Ready*, refresh your site.
+
+Uploading never deletes files. If an update lists files to delete, open each one on GitHub, click the **⋯** menu (or the bin icon), and delete it.
+
+**With GitHub Desktop (easier for frequent updates):** clone the repository once, copy the updated files into that folder, then click **Commit to main** and **Push origin**.
+
+**If a deployment fails:** open it in Vercel to read the build log. The previous version stays live until a new build succeeds, so a failed update never takes the site down.
 
 ## 6. Launch checklist
 

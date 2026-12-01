@@ -134,10 +134,25 @@ export function BrowserFrame({
 }
 
 /** Simple phone outline for mobile screenshots. */
-export function PhoneFrame({ className, children }: { className?: string; children: ReactNode }) {
+export function PhoneFrame({
+  className,
+  size = "md",
+  children,
+}: {
+  className?: string;
+  size?: "sm" | "md";
+  children: ReactNode;
+}) {
+  const small = size === "sm";
   return (
-    <div className={cn("mx-auto w-full max-w-[300px] rounded-[2.2rem] bg-ink p-2 shadow-frame", className)}>
-      <div className="overflow-hidden rounded-[1.75rem] bg-black">{children}</div>
+    <div
+      className={cn(
+        "w-full bg-ink shadow-frame ring-1 ring-black/40",
+        small ? "rounded-[1.4rem] p-[5px]" : "mx-auto max-w-[300px] rounded-[2.2rem] p-2",
+        className,
+      )}
+    >
+      <div className={cn("overflow-hidden bg-black", small ? "rounded-[1.05rem]" : "rounded-[1.75rem]")}>{children}</div>
     </div>
   );
 }

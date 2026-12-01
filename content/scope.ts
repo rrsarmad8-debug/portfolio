@@ -79,7 +79,7 @@ export const moduleGroups: ModuleGroup[] = [
     index: "C",
     title: "Seller operations",
     description: "Bringing sellers onto the platform and keeping listings in order.",
-    shotRequest: "Seller dashboard: product list or add-product screen",
+    shot: screenshots.sellerProducts,
     modules: [
       { name: "Seller onboarding & management", description: "Registration, verification and seller account management." },
       { name: "Product catalogue & management", description: "Creating and maintaining listings, variants and pricing." },
@@ -90,8 +90,8 @@ export const moduleGroups: ModuleGroup[] = [
     id: "commerce",
     index: "D",
     title: "Shopping & orders",
-    description: "From product page to placed order.",
-    shot: screenshots.productDetails,
+    description: "From cart to placed order.",
+    shot: screenshots.cart,
     modules: [
       { name: "Shopping cart & checkout", description: "Cart and checkout across items from multiple sellers." },
       { name: "Order management", description: "Order processing and status tracking for sellers and admins." },

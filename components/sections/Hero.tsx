@@ -1,7 +1,7 @@
 import { ArrowDown } from "lucide-react";
 
 import { ZoomableImage } from "@/components/lightbox/Lightbox";
-import { BrowserFrame, StatusDot } from "@/components/ui/primitives";
+import { BrowserFrame, PhoneFrame, StatusDot } from "@/components/ui/primitives";
 import { screenshots } from "@/content/screenshots";
 import { project, responsibilityAreas, site } from "@/content/site";
 import { keepHyphenated } from "@/lib/text";
@@ -78,9 +78,8 @@ export function Hero({ evidenceHref }: { evidenceHref: string }) {
 }
 
 /**
- * Layered composition of three real surfaces: admin panel (back), customer
- * website (front) and a reel (detail). The reel is a crop of the Reels player
- * screenshot and opens the full screenshot when clicked.
+ * Layered composition of three real captures: admin panel (back), customer
+ * website on desktop (front) and the same website at phone width (detail).
  */
 function HeroVisual() {
   return (
@@ -97,11 +96,11 @@ function HeroVisual() {
         </BrowserFrame>
       </div>
 
-      <figure className="absolute bottom-0 right-2 z-20 w-[27%] max-w-[168px] sm:right-6 lg:-right-[3%] lg:w-[25%]">
-        <div className="overflow-hidden rounded-[16px] shadow-frame ring-1 ring-black/30">
-          <ZoomableImage shot={screenshots.reelsCard} openId={screenshots.reelsPlayer.id} sizes="170px" />
-        </div>
-        <figcaption className="label-mono mt-2.5 hidden justify-end whitespace-nowrap text-faint sm:flex">Reels · shoppable video</figcaption>
+      <figure className="absolute bottom-0 right-3 z-20 w-[26%] max-w-[158px] sm:right-6 lg:-right-[3%] lg:w-[24%]">
+        <PhoneFrame size="sm">
+          <ZoomableImage shot={screenshots.homeMobile} sizes="160px" quality={90} />
+        </PhoneFrame>
+        <figcaption className="label-mono mt-2.5 hidden justify-end whitespace-nowrap text-faint sm:flex">Mobile web</figcaption>
       </figure>
     </div>
   );
@@ -130,7 +129,9 @@ function ProjectRecord() {
             <dt className="label-mono text-faint">{fact.label}</dt>
             <dd className="mt-1.5 text-[0.9375rem] font-semibold leading-snug">
               {fact.value}
-              {fact.sub ? <span className="mt-0.5 block text-[0.8125rem] font-normal text-muted">{fact.sub}</span> : null}
+              {fact.sub ? (
+                <span className="mt-0.5 block text-[0.8125rem] font-normal text-muted">{keepHyphenated(fact.sub)}</span>
+              ) : null}
             </dd>
           </div>
         ))}

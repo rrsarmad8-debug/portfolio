@@ -8,6 +8,7 @@ import { ZoomableImage } from "@/components/lightbox/Lightbox";
 import { BrowserFrame, Chip, PhoneFrame, SectionHeader } from "@/components/ui/primitives";
 import { ShotPlaceholder } from "@/components/ui/ShotPlaceholder";
 import type { GalleryModule } from "@/content/gallery";
+import { frameTone } from "@/content/screenshots";
 import { cn, pad } from "@/lib/cn";
 
 export function Platform({ modules }: { modules: GalleryModule[] }) {
@@ -125,7 +126,7 @@ export function Platform({ modules }: { modules: GalleryModule[] }) {
                       ) : (
                         <BrowserFrame
                           label={`merkato · ${featured.surface.toLowerCase()}`}
-                          tone={featured.surface === "Admin panel" ? "light" : "dark"}
+                          tone={frameTone(featured)}
                           className="shadow-frame"
                         >
                           <ZoomableImage

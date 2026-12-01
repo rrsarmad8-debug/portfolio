@@ -6,6 +6,11 @@ import productDetails from "@/public/screenshots/product/product-details-desktop
 import reelsPlayer from "@/public/screenshots/reels/reels-player-desktop.webp";
 import reelsCard from "@/public/screenshots/reels/reels-card.webp";
 import adminDashboard from "@/public/screenshots/admin/admin-dashboard-desktop.webp";
+import sellerStorefront from "@/public/screenshots/storefront/seller-storefront-desktop.webp";
+import sellerProducts from "@/public/screenshots/seller/seller-products-desktop.webp";
+import cartDesktop from "@/public/screenshots/checkout/cart-desktop.webp";
+import adminPromotions from "@/public/screenshots/campaigns/admin-promotions-desktop.webp";
+import homeMobile from "@/public/screenshots/mobile/home-mobile.webp";
 
 export type Surface = "Customer website" | "Seller dashboard" | "Admin panel" | "Mobile app";
 export type Device = "Desktop" | "Mobile";
@@ -18,6 +23,11 @@ export type Screenshot = {
   surface: Surface;
   device: Device;
 };
+
+/** Light interfaces (admin panel, seller dashboard) get a light browser frame. */
+export function frameTone(shot: Screenshot): "light" | "dark" {
+  return shot.surface === "Admin panel" || shot.surface === "Seller dashboard" ? "light" : "dark";
+}
 
 /**
  * Registry of every real platform screenshot used on the site.
@@ -78,5 +88,50 @@ export const screenshots = {
       "Admin dashboard: sales overview, reels moderation queue, store statistics and top-selling products.",
     surface: "Admin panel",
     device: "Desktop",
+  },
+  sellerStorefront: {
+    id: "seller-storefront-desktop",
+    image: sellerStorefront,
+    alt: "MERKATO seller storefront for Xiaomi with brand banner, verified badge, location, follow button and a row of the brand's reels.",
+    caption:
+      "Seller storefront: brand banner with verified badge and location, share, contact, report and follow actions, and the brand's own reels.",
+    surface: "Customer website",
+    device: "Desktop",
+  },
+  sellerProducts: {
+    id: "seller-products-desktop",
+    image: sellerProducts,
+    alt: "MERKATO seller dashboard product list showing SKU, price, stock, ID and status badges for each product.",
+    caption:
+      "Seller dashboard product list: SKU, price, stock and ID for each listing, with its status and approval state (Active / Disapproved).",
+    surface: "Seller dashboard",
+    device: "Desktop",
+  },
+  cart: {
+    id: "cart-desktop",
+    image: cartDesktop,
+    alt: "MERKATO cart page with two selected items, quantity controls and a cart summary with coupon, delivery, tax and grand total.",
+    caption:
+      "Cart: selected items with quantity controls, and a summary with shipping and tax estimate, coupon and grand total.",
+    surface: "Customer website",
+    device: "Desktop",
+  },
+  adminPromotions: {
+    id: "admin-promotions-desktop",
+    image: adminPromotions,
+    alt: "MERKATO admin panel Marketing > Promotions screen listing a scheduled catalog rule with start date, end date, status and priority.",
+    caption:
+      "Admin promotions: a scheduled catalog rule (\u201c50 OFF\u201d) with start and end dates, status and priority.",
+    surface: "Admin panel",
+    device: "Desktop",
+  },
+  homeMobile: {
+    id: "home-mobile",
+    image: homeMobile,
+    alt: "MERKATO customer website on a phone: delivery location, search, campaign carousel and bottom navigation with Reels and Cart.",
+    caption:
+      "Customer website at phone width: delivery location, search, campaign carousel and bottom navigation with Home, Categories, Reels, Cart and Account.",
+    surface: "Customer website",
+    device: "Mobile",
   },
 } as const satisfies Record<string, Screenshot>;

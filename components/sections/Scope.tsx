@@ -5,7 +5,7 @@ import { BrowserFrame, SectionHeader } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { ShotPlaceholder } from "@/components/ui/ShotPlaceholder";
 import { crossCutting, moduleGroups, surfaces, type ModuleGroup, type SurfaceItem } from "@/content/scope";
-import { screenshots } from "@/content/screenshots";
+import { frameTone, screenshots } from "@/content/screenshots";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
@@ -87,6 +87,8 @@ export function Scope() {
 function GroupCard({ group }: { group: ModuleGroup }) {
   const isReels = group.shot?.id === screenshots.reelsCard.id;
   const showPlaceholder = !group.shot && group.shotRequest && site.showPlaceholders;
+  // Cards sharing the three-column row get equal media height so their titles line up.
+  const compact = groupLayout[group.id] === "lg:col-span-4";
 
   return (
     <article className="flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
@@ -98,11 +100,11 @@ function GroupCard({ group }: { group: ModuleGroup }) {
             </div>
           </div>
         ) : (
-          <div className="bg-paper-deep/70 p-4 md:p-5">
+          <div className={cn("flex items-center bg-paper-deep/70 p-4 md:p-5", compact && "lg:min-h-[14rem]")}>
             <BrowserFrame
               label={`merkato · ${group.shot.surface.toLowerCase()}`}
-              tone={group.shot.surface === "Admin panel" ? "light" : "dark"}
-              className="shadow-card"
+              tone={frameTone(group.shot)}
+              className="w-full shadow-card"
             >
               <ZoomableImage
                 shot={group.shot}
@@ -112,7 +114,7 @@ function GroupCard({ group }: { group: ModuleGroup }) {
           </div>
         )
       ) : showPlaceholder ? (
-        <div className="bg-paper-deep/70 p-4 md:p-5">
+        <div className={cn("bg-paper-deep/70 p-4 md:p-5", compact && "lg:min-h-[14rem]")}>
           <ShotPlaceholder title={group.shotRequest!} device="Desktop" ratio={1.9} />
         </div>
       ) : null}
