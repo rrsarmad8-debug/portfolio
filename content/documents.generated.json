@@ -1,1 +1,52 @@
-{}
+{
+  "/documents/files/deliverables-matrix.png": {
+    "pages": [
+      {
+        "src": "/documents/previews/deliverables-matrix/page-1.webp",
+        "width": 1378,
+        "height": 714
+      }
+    ],
+    "pageCount": 1
+  },
+  "/documents/files/project-charter.png": {
+    "pages": [
+      {
+        "src": "/documents/previews/project-charter/page-1.webp",
+        "width": 1418,
+        "height": 794
+      }
+    ],
+    "pageCount": 1
+  },
+  "/documents/files/teamwork-live-site-qa.png": {
+    "pages": [
+      {
+        "src": "/documents/previews/teamwork-live-site-qa/page-1.webp",
+        "width": 1574,
+        "height": 616
+      }
+    ],
+    "pageCount": 1
+  },
+  "/documents/files/teamwork-reels-user-stories.png": {
+    "pages": [
+      {
+        "src": "/documents/previews/teamwork-reels-user-stories/page-1.webp",
+        "width": 1572,
+        "height": 622
+      }
+    ],
+    "pageCount": 1
+  },
+  "/documents/files/teamwork-sprint-1.png": {
+    "pages": [
+      {
+        "src": "/documents/previews/teamwork-sprint-1/page-1.webp",
+        "width": 1574,
+        "height": 571
+      }
+    ],
+    "pageCount": 1
+  }
+}

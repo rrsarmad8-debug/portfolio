@@ -23,6 +23,7 @@ export function Documents({ docs, index }: { docs: ProjectDocument[]; index: str
     [docs],
   );
   const visible = filter === "all" ? docs : docs.filter((d) => d.category === filter);
+  const usedProvenance = new Set(docs.filter((d) => !d.placeholder).map((d) => d.provenance));
 
   return (
     <section id="documents" aria-labelledby="documents-title" className="border-t border-line bg-paper-deep/45 py-20 md:py-28">
@@ -32,7 +33,7 @@ export function Documents({ docs, index }: { docs: ProjectDocument[]; index: str
           label="Documentation"
           titleId="documents-title"
           title="Project documentation library"
-          lead="Project artefacts, redacted for confidentiality. Every document is labelled as an original project record or an illustrative sample."
+          lead="Real artefacts from the project: the charter, the deliverables matrix, and the user stories and bug reports I wrote in Teamwork. Confidential details are redacted."
         />
 
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
@@ -53,18 +54,22 @@ export function Documents({ docs, index }: { docs: ProjectDocument[]; index: str
             <div className="mt-6 hidden rounded-xl border border-line bg-surface p-4 lg:block">
               <p className="label-mono text-faint">Labels</p>
               <dl className="mt-3 space-y-3 text-xs leading-relaxed text-muted">
-                <div>
-                  <dt>
-                    <ProvenanceBadge provenance="original" />
-                  </dt>
-                  <dd className="mt-1.5">A real project document, with confidential details removed.</dd>
-                </div>
-                <div>
-                  <dt>
-                    <ProvenanceBadge provenance="sample" />
-                  </dt>
-                  <dd className="mt-1.5">Recreated to illustrate the format. Not an original record.</dd>
-                </div>
+                {usedProvenance.has("original") ? (
+                  <div>
+                    <dt>
+                      <ProvenanceBadge provenance="original" />
+                    </dt>
+                    <dd className="mt-1.5">A real project document, with confidential details removed.</dd>
+                  </div>
+                ) : null}
+                {usedProvenance.has("sample") ? (
+                  <div>
+                    <dt>
+                      <ProvenanceBadge provenance="sample" />
+                    </dt>
+                    <dd className="mt-1.5">Recreated to illustrate the format. Not an original record.</dd>
+                  </div>
+                ) : null}
               </dl>
             </div>
           </aside>
@@ -135,6 +140,7 @@ function ProvenanceBadge({ provenance, placeholder }: { provenance: ProjectDocum
 function DocCard({ doc, onPreview }: { doc: ProjectDocument; onPreview: () => void }) {
   const category = docCategories.find((c) => c.id === doc.category);
   const cover = doc.pages?.[0];
+  const landscape = !!cover && cover.width > cover.height;
   const canPreview = !doc.placeholder && (doc.pages?.length ?? 0) > 0;
 
   return (
@@ -144,7 +150,12 @@ function DocCard({ doc, onPreview }: { doc: ProjectDocument; onPreview: () => vo
         doc.placeholder ? "border-dashed border-line-strong" : "border-line hover:shadow-lift",
       )}
     >
-      <div className="relative flex aspect-[4/3] items-end justify-center overflow-hidden bg-paper-deep/70 px-8 pt-8">
+      <div
+        className={cn(
+          "relative flex aspect-[4/3] justify-center overflow-hidden bg-paper-deep/70",
+          landscape ? "items-center px-4 pt-6" : "items-end px-8 pt-8",
+        )}
+      >
         {cover ? (
           <button
             type="button"
@@ -158,7 +169,10 @@ function DocCard({ doc, onPreview }: { doc: ProjectDocument; onPreview: () => vo
               height={cover.height}
               alt=""
               sizes="280px"
-              className="h-auto w-full rounded-t-md shadow-lift ring-1 ring-black/5"
+              className={cn(
+                "h-auto w-full shadow-lift ring-1 ring-black/5",
+                landscape ? "rounded-md" : "rounded-t-md",
+              )}
             />
           </button>
         ) : (
@@ -171,14 +185,13 @@ function DocCard({ doc, onPreview }: { doc: ProjectDocument; onPreview: () => vo
             </div>
           </div>
         )}
-        <span className="label-mono absolute left-3 top-3 rounded-md bg-ink px-1.5 py-0.5 text-paper">{formatLabel(doc.format)}</span>
+        <span className="label-mono absolute left-3 top-3 rounded-md bg-ink px-1.5 py-0.5 text-paper">
+          {doc.format === "IMAGE" && doc.source ? doc.source : formatLabel(doc.format)}
+        </span>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <p className="label-mono text-faint">
-          {category?.title}
-          {doc.source ? ` · ${doc.source}` : null}
-        </p>
+        <p className="label-mono text-faint">{category?.title}</p>
         <h3 className="mt-2 font-semibold leading-snug tracking-[-0.01em]">{doc.title}</h3>
         <p className="mt-1 text-sm leading-relaxed text-muted">{doc.description}</p>
         <div className="mt-4">
@@ -194,7 +207,7 @@ function DocCard({ doc, onPreview }: { doc: ProjectDocument; onPreview: () => vo
             <Eye className="size-3.5" aria-hidden />
             Preview
           </button>
-          {doc.file && !doc.placeholder ? (
+          {doc.format === "IMAGE" ? null : doc.file && !doc.placeholder ? (
             <a
               href={doc.file}
               download
@@ -224,6 +237,7 @@ function DocViewer({ doc, onClose }: { doc: ProjectDocument; onClose: () => void
   const ref = useRef<HTMLDivElement>(null);
   useDialog(true, onClose, ref);
   const pages = doc.pages ?? [];
+  const wide = pages.some((p) => p.width > p.height);
   const shownAll = !doc.pageCount || pages.length >= doc.pageCount;
 
   return (
@@ -242,7 +256,10 @@ function DocViewer({ doc, onClose }: { doc: ProjectDocument; onClose: () => void
         role="dialog"
         aria-modal="true"
         aria-labelledby="doc-viewer-title"
-        className="flex w-full max-w-5xl flex-col overflow-hidden bg-surface shadow-2xl sm:rounded-2xl"
+        className={cn(
+          "flex w-full flex-col overflow-hidden bg-surface shadow-2xl sm:rounded-2xl",
+          wide ? "max-w-[min(96vw,1480px)]" : "max-w-5xl",
+        )}
         initial={{ y: 16, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 8, opacity: 0 }}
@@ -260,7 +277,7 @@ function DocViewer({ doc, onClose }: { doc: ProjectDocument; onClose: () => void
             </h3>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            {doc.file ? (
+            {doc.file && doc.format !== "IMAGE" ? (
               <a
                 href={doc.file}
                 download
@@ -283,19 +300,24 @@ function DocViewer({ doc, onClose }: { doc: ProjectDocument; onClose: () => void
         </div>
 
         <div className="flex-1 overflow-y-auto bg-paper-deep/70 px-3 py-6 sm:px-8">
-          <div className="mx-auto flex max-w-3xl flex-col gap-5">
+          <div className={cn("mx-auto flex flex-col gap-5", wide ? "max-w-none" : "max-w-3xl")}>
             {pages.map((page, i) => (
               <Image
                 key={page.src}
                 src={page.src}
                 width={page.width}
                 height={page.height}
-                alt={`${doc.title}, page ${i + 1}`}
-                sizes="(min-width: 840px) 768px, 100vw"
+                alt={pages.length > 1 ? `${doc.title}, page ${i + 1}` : doc.title}
+                sizes={wide ? "(min-width: 1540px) 1440px, 96vw" : "(min-width: 840px) 768px, 100vw"}
                 quality={90}
                 className="h-auto w-full rounded-sm bg-white shadow-card ring-1 ring-black/5"
               />
             ))}
+            {doc.provenance === "original" ? (
+              <p className="text-center text-xs text-muted">
+                Confidential details (people&rsquo;s names, company and project identifiers, costs) have been redacted.
+              </p>
+            ) : null}
             {!shownAll ? (
               <p className="text-center text-sm text-muted">
                 Preview shows the first {pages.length} of {doc.pageCount} pages. Download the file to see the full document.

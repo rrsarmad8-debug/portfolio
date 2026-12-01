@@ -18,7 +18,7 @@ export const site = {
    * Set to false before going live: placeholders disappear, and empty
    * sections (e.g. Documents with no files) are hidden from the page and nav.
    */
-  showPlaceholders: true,
+  showPlaceholders: false,
 
   contact: {
     email: "rrsarmad8@gmail.com",
@@ -51,6 +51,9 @@ export const project = {
   },
   confidentialityNote: "Company and client details are withheld for confidentiality.",
 } as const;
+
+/** Tools you personally used on the project (confirmed). */
+export const tools = [{ name: "Teamwork", use: "User stories, bug reports and sprint task lists" }] as const;
 
 /** Short labels used in the hero record and chips. Full detail lives in content/role.ts. */
 export const responsibilityAreas = [

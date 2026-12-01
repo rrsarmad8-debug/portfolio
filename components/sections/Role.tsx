@@ -3,7 +3,7 @@ import { FileText, ListChecks, ScanSearch, Users, Workflow } from "lucide-react"
 import { SectionHeader, StatusDot } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { ownership, responsibilities, roleStatement } from "@/content/role";
-import { project, site } from "@/content/site";
+import { project, site, tools } from "@/content/site";
 import { cn, pad } from "@/lib/cn";
 import { keepHyphenated } from "@/lib/text";
 
@@ -35,6 +35,17 @@ export function Role() {
               <p className="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-muted">
                 I worked between project stakeholders and the development team, reporting to the {site.reportsTo}.
               </p>
+              <div className="mt-5 border-t border-line pt-5">
+                <p className="label-mono text-faint">Tools</p>
+                <ul className="mt-3 space-y-2">
+                  {tools.map((tool) => (
+                    <li key={tool.name} className="text-sm">
+                      <span className="font-semibold">{tool.name}</span>
+                      <span className="text-muted">: {tool.use}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </Reveal>
 

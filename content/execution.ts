@@ -31,7 +31,7 @@ export const executionStages: ExecutionStage[] = [
       {
         number: "02",
         title: "Requirements documentation",
-        involvement: "Documented requirements and translated stakeholder feedback into actionable items for the development team.",
+        involvement: "Documented requirements and wrote user stories in Teamwork, turning stakeholder feedback into actionable items for the development team.",
       },
     ],
   },
@@ -54,7 +54,7 @@ export const executionStages: ExecutionStage[] = [
       {
         number: "05",
         title: "QA & issue documentation",
-        involvement: "Identified functional issues and UI/UX inconsistencies, and documented them for the development team.",
+        involvement: "Identified functional issues and UI/UX inconsistencies, and logged them as bug reports in Teamwork for the development team.",
       },
       {
         number: "06",

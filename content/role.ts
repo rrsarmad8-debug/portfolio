@@ -15,6 +15,7 @@ export const responsibilities: Responsibility[] = [
     summary: "Turning stakeholder input into clear, buildable requirements.",
     points: [
       "Gathered and documented project requirements.",
+      "Wrote user stories in Teamwork, organised under feature epics.",
       "Translated stakeholder feedback into actionable development requirements.",
       "Helped clarify expected functionality and workflows.",
     ],
@@ -36,7 +37,7 @@ export const responsibilities: Responsibility[] = [
     summary: "Reviewing the build from the user's point of view.",
     points: [
       "Reviewed frontend functionality and user workflows.",
-      "Identified and documented functional issues.",
+      "Identified functional issues and logged them as bug reports in Teamwork.",
       "Reviewed UI/UX inconsistencies.",
       "Followed up on reported issues and validated updates.",
     ],
@@ -77,7 +78,7 @@ export const ownership: Ownership[] = [
     id: "me",
     who: "My contribution",
     label: "Associate Project Manager",
-    text: "Requirements documentation, development coordination and follow-ups, frontend and UI/UX review, issue documentation, stakeholder feedback and UAT coordination support.",
+    text: "Requirements documentation and user stories, development coordination and follow-ups, frontend and UI/UX review, bug reporting in Teamwork, stakeholder feedback and UAT coordination support.",
     tone: "self",
   },
   {

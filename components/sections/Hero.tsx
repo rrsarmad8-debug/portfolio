@@ -3,7 +3,7 @@ import { ArrowDown } from "lucide-react";
 import { ZoomableImage } from "@/components/lightbox/Lightbox";
 import { BrowserFrame, PhoneFrame, StatusDot } from "@/components/ui/primitives";
 import { screenshots } from "@/content/screenshots";
-import { project, responsibilityAreas, site } from "@/content/site";
+import { project, responsibilityAreas, site, tools } from "@/content/site";
 import { keepHyphenated } from "@/lib/text";
 
 export function Hero({ evidenceHref }: { evidenceHref: string }) {
@@ -151,11 +151,23 @@ function ProjectRecord() {
       </dl>
 
       <div className="flex flex-col gap-3 border-t border-line px-5 py-4 md:flex-row md:items-center md:gap-6 md:px-6">
-        <p className="label-mono shrink-0 text-faint">Responsibility areas</p>
+        <p className="label-mono shrink-0 text-faint md:w-[10.5rem]">Responsibility areas</p>
         <ul className="flex flex-wrap gap-2">
           {responsibilityAreas.map((area) => (
             <li key={area} className="rounded-full border border-line bg-paper px-3 py-1 text-[0.8125rem] font-medium text-ink-soft">
               {area}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="flex flex-col gap-2 border-t border-line px-5 py-3.5 md:flex-row md:items-center md:gap-6 md:px-6">
+        <p className="label-mono shrink-0 text-faint md:w-[10.5rem]">Tools</p>
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-[0.8125rem]">
+          {tools.map((tool) => (
+            <li key={tool.name}>
+              <span className="font-semibold">{tool.name}</span>
+              <span className="text-muted"> · {tool.use}</span>
             </li>
           ))}
         </ul>
