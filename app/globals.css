@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Warm "paper" neutrals let the real screenshots carry the colour.
+   One accent (MERKATO orange) + two status colours with fixed meaning:
+   green = completed, blue = ongoing.
+------------------------------------------------------------------- */
+@theme {
+  --color-paper: #f5f4f0;
+  --color-paper-deep: #eceae4;
+  --color-surface: #ffffff;
+  --color-ink: #111214;
+  --color-ink-soft: #2b2d31;
+  --color-muted: #5f636b;
+  --color-faint: #8a8d94;
+  --color-line: #e2dfd8;
+  --color-line-strong: #cdc9bf;
+
+  --color-accent: #e2733a;
+  --color-accent-ink: #a94c19;
+  --color-accent-soft: #fbeadf;
+
+  --color-done: #12704b;
+  --color-done-dot: #1f9d66;
+  --color-done-soft: #e1f2e9;
+  --color-live: #2559b8;
+  --color-live-dot: #3b7bea;
+  --color-live-soft: #e4edfb;
+
+  --color-night: #0e0f11;
+  --color-night-raised: #17181b;
+  --color-night-line: #2a2c31;
+  --color-night-muted: #9b9ea6;
+
+  --shadow-frame: 0 40px 80px -32px rgb(17 18 20 / 0.42), 0 16px 32px -16px rgb(17 18 20 / 0.22);
+  --shadow-card: 0 1px 2px rgb(17 18 20 / 0.04), 0 10px 28px -14px rgb(17 18 20 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(17 18 20 / 0.05), 0 18px 40px -18px rgb(17 18 20 / 0.22);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Page container: one max width and gutter for every section. */
+@utility container-page {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Mono metadata label: section numbers, record fields, document codes. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Soft pulse for "ongoing" status dots. Disabled for reduced motion. */
+@keyframes status-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@utility animate-status-pulse {
+  animation: status-pulse 2.2s var(--ease-out-soft) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
